@@ -1,0 +1,54 @@
+=====================================
+Configuration du Switch S1
+Projet : Reseau Segmenté avec VLANs
+=====================================
+
+
+Hostname : S1
+
+
+-------------------------------------
+1. Création des VLANs
+-------------------------------------
+
+vlan 10
+vlan 20
+vlan 30
+vlan 50
+vlan 60
+
+-------------------------------------
+2. Configuration des ports d'accès
+-------------------------------------
+
+int range f0/1-5
+    switchport access vlan 10
+
+int range f0/6-9
+    switchport access vlan 20
+
+int range f0/10-15
+    switchport access vlan 30
+
+-------------------------------------
+3. Configuration EtherChannel (LACP)
+-------------------------------------
+
+int port-channel 1
+    switchport trunk native vlan 50
+
+int range f0/20-21
+    channel-protocol lacp
+    channel-group 1 mode active
+
+-------------------------------------
+4. Interface de gestion (SVI)
+-------------------------------------
+
+int vlan 60
+    ip addr 172.18.60.1 255.255.255.240
+    ip default-gateway 172.18.60.14
+
+-------------------------------------
+Fin de la confiuration S1
+-------------------------------------
