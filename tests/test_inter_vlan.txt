@@ -1,0 +1,50 @@
+========================================
+ TESTS DE CONNECTIVITÉ INTER-VLAN
+========================================
+
+Objectif :
+Vérifier le bon fonctionnement du routage inter-VLAN
+via l’architecture Router-on-a-Stick sur R1.
+
+----------------------------------------
+Test 1 : VLAN 10 → VLAN 20
+----------------------------------------
+Source :
+PC VLAN 10 (ex : 172.18.10.1)
+
+Destination :
+PC VLAN 20 (ex : 172.18.20.1)
+
+Commande :
+PC> ping 172.18.20.1
+
+Résultat :
+Réponses reçues – Ping réussi
+
+Conclusion :
+Le routage inter-VLAN entre VLAN 10 et VLAN 20 fonctionne correctement.
+
+----------------------------------------
+Test 2 : VLAN 20 → VLAN 30
+----------------------------------------
+Commande :
+PC> ping 172.18.30.1
+
+Résultat :
+Ping réussi
+
+Conclusion :
+La communication inter-VLAN est opérationnelle.
+
+----------------------------------------
+Test 3 : VLAN 30 → VLAN 10
+----------------------------------------
+Commande :
+PC> ping 172.18.10.1
+
+Résultat :
+Ping réussi
+
+Conclusion générale :
+Le Router-on-a-Stick sur R1 assure correctement
+le routage entre tous les VLANs.

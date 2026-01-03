@@ -1,0 +1,40 @@
+========================================
+ TEST DE CONNECTIVITÉ VERS LE RÉSEAU PC7
+========================================
+
+Objectif :
+Vérifier la connectivité depuis le réseau local
+vers le site distant PC7 via R2.
+
+----------------------------------------
+Test : VLAN 10 → PC7
+----------------------------------------
+
+Source :
+PC VLAN 10 (172.18.10.1)
+
+Destination :
+PC7 (10.0.30.161)
+
+Commande :
+PC> ping 10.0.30.161
+
+Résultat :
+Réponses reçues – Ping réussi
+
+Conclusion :
+Les routes statiques sur R1 et la route par défaut
+sur R2 sont correctement configurées.
+
+----------------------------------------
+Test : VLAN 30 → PC7
+----------------------------------------
+
+Commande :
+PC> ping 10.0.30.161
+
+Résultat :
+Ping réussi
+
+Conclusion générale :
+La connectivité vers le réseau distant PC7 est validée.

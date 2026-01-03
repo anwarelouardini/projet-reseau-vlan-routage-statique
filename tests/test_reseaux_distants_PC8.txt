@@ -1,0 +1,40 @@
+========================================
+ TEST DE CONNECTIVITÉ DEPUIS PC8
+========================================
+
+Objectif :
+Vérifier la connectivité de retour depuis
+le site distant PC8 vers le réseau des VLANs.
+
+----------------------------------------
+Test : PC8 → VLAN 20
+----------------------------------------
+
+Source :
+PC8 (10.0.30.129)
+
+Destination :
+PC VLAN 20 (172.18.20.1)
+
+Commande :
+PC8> ping 172.18.20.1
+
+Résultat :
+Réponses reçues – Ping réussi
+
+Conclusion :
+La route par défaut configurée sur R3 fonctionne.
+
+----------------------------------------
+Test : PC8 → VLAN 60 (Gestion)
+----------------------------------------
+
+Commande :
+PC8> ping 172.18.60.1
+
+Résultat :
+Ping réussi
+
+Conclusion générale :
+La communication de retour vers le réseau local
+est pleinement fonctionnelle.

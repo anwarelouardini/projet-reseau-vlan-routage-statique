@@ -1,0 +1,58 @@
+==========================================
+Configuration du Routeur R1
+Projet : Reseau Segmenté avec VLANs
+==========================================
+
+Hostname : R1
+
+------------------------------------------
+1. Interface physique (Router-on-a-Stick)
+------------------------------------------
+
+int f0/0
+    no ip addr
+    no shut
+
+----------------------------------------
+2. Sous-interfaces VLAN
+----------------------------------------
+
+int f0/0.10
+    encapsulation dot1Q 10
+    ip addr 172.18.10.14 255.255.255.240
+
+int f0/0.20
+    encapsulation dot1Q 20
+    ip addr 72.18.20.14 255.255.255.240
+
+int f0/0.30
+    encapsulation dot1Q 30
+    ip addr 172.18.30.14 255.255.255.240
+
+int f0/0.50
+    encapsulation dot1Q 50 native
+    ip addr 172.18.50.254 255.255.255.0
+
+int f0/0.60
+    encapsulation dot1Q 60
+    ip addr 172.18.60.14 255.255.255.240
+
+----------------------------------------
+3. Liaisons séries
+----------------------------------------
+
+int s0/3/1
+    ip adr 10.0.30.177 255.255.255.252
+    no shut
+
+int s0/3/0
+    ip addr 10.0.30.181 255.255.255.252
+    clock rate 64000
+    no shut
+
+----------------------------------------
+4. Routage statique
+----------------------------------------
+
+ip route 10.0.30.160 255.255.255.240 s0/3/1
+ip route 10.0.30.128 255.255.255.224 s0/3/0
