@@ -30,6 +30,6 @@ Les résultats des tests et les captures sont disponibles dans les dossiers `tes
 * Git & GitHub
 ## 👤 Auteur
 * **Nom** : EL OUARDINI Anwar
-* **Fromation** : Génie Informatique
+* **Formation** : Génie Informatique
 * **Année** : 2025-2026
 
